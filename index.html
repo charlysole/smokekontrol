@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smoke Kontrol</title>
+  <meta name="description" content="Conocé tu consumo real. Registrá cada cigarrillo con un gesto, consultá tus estadísticas y calculá cuánto gastás en tabaco." />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #0D1117;
+      color: #F0F6FC;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    nav .logo {
+      font-size: 18px;
+      font-weight: 800;
+      color: #F0F6FC;
+      letter-spacing: -0.3px;
+    }
+
+    nav .logo span {
+      color: #6366F1;
+    }
+
+    nav a {
+      color: #8B949E;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    nav a:hover { color: #F0F6FC; }
+
+    /* HERO */
+    .hero {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 80px 24px 90px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(99,102,241,0.12);
+      border: 1px solid rgba(99,102,241,0.3);
+      color: #818CF8;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 7vw, 64px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -1.5px;
+      color: #F0F6FC;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: #6366F1;
+    }
+
+    .hero p {
+      font-size: clamp(16px, 2.5vw, 19px);
+      color: #8B949E;
+      max-width: 520px;
+      margin: 0 auto 40px;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #6366F1;
+      color: #fff;
+      font-weight: 700;
+      font-size: 16px;
+      padding: 16px 32px;
+      border-radius: 14px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover { background: #4F46E5; }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      color: #8B949E;
+      font-weight: 600;
+      font-size: 15px;
+      padding: 16px 24px;
+      border-radius: 14px;
+      text-decoration: none;
+      border: 1px solid #30363D;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .btn-secondary:hover { border-color: #6366F1; color: #F0F6FC; }
+
+    /* FEATURES */
+    .features {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px 24px 80px;
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #6E7681;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .feature-card {
+      background: #161B22;
+      border: 1px solid #21262D;
+      border-radius: 16px;
+      padding: 28px 24px;
+      transition: border-color 0.2s;
+    }
+
+    .feature-card:hover { border-color: rgba(99,102,241,0.4); }
+
+    .feature-icon {
+      font-size: 28px;
+      margin-bottom: 16px;
+    }
+
+    .feature-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #F0F6FC;
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      font-size: 14px;
+      color: #8B949E;
+    }
+
+    /* STATS STRIP */
+    .stats {
+      border-top: 1px solid #21262D;
+      border-bottom: 1px solid #21262D;
+      padding: 48px 24px;
+      margin-bottom: 80px;
+    }
+
+    .stats-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 38px;
+      font-weight: 800;
+      color: #6366F1;
+      letter-spacing: -1px;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: #8B949E;
+      margin-top: 4px;
+    }
+
+    /* FOOTER */
+    footer {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 32px 24px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      border-top: 1px solid #21262D;
+    }
+
+    footer .logo {
+      font-size: 16px;
+      font-weight: 800;
+      color: #F0F6FC;
+    }
+
+    footer .logo span { color: #6366F1; }
+
+    footer .links {
+      display: flex;
+      gap: 24px;
+    }
+
+    footer a {
+      color: #6E7681;
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    footer a:hover { color: #F0F6FC; }
+
+    footer .copy {
+      color: #6E7681;
+      font-size: 13px;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Smoke<span>Kontrol</span></div>
+    <a href="https://charlysole.github.io/smokekontrol-support/">Soporte</a>
+  </nav>
+
+  <section class="hero">
+    <div class="badge">Disponible en App Store</div>
+    <h1>Conocé tu<br/><em>consumo real</em></h1>
+    <p>Registrá cada cigarrillo con un gesto. Consultá tus estadísticas y calculá cuánto gastás en tabaco.</p>
+    <div class="cta-group">
+      <a class="btn-primary" href="https://apps.apple.com/app/smoke-kontrol/id6763452491">
+        &#8659; Descargar en App Store
+      </a>
+      <a class="btn-secondary" href="https://charlysole.github.io/smokekontrol-support/">
+        Soporte
+      </a>
+    </div>
+  </section>
+
+  <section class="features">
+    <p class="section-label">Funciones</p>
+    <div class="grid">
+      <div class="feature-card">
+        <div class="feature-icon">👆</div>
+        <h3>Registro con un gesto</h3>
+        <p>Deslizá un cigarrillo hacia arriba para registrar al instante, sin abrir menús ni tocar botones.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Estadísticas reales</h3>
+        <p>Promedio de los últimos 7 y 30 días calculado sobre los días que efectivamente fumaste.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💸</div>
+        <h3>Costo del hábito</h3>
+        <p>Configurá el precio de tu paquete y la app calcula automáticamente cuánto gastás por día, semana y mes.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📦</div>
+        <h3>Control de stock</h3>
+        <p>Registrá cuántos paquetes tenés y llevá un control de tu inventario de cigarrillos.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🌐</div>
+        <h3>Multiidioma</h3>
+        <p>Disponible en español, inglés y catalán. Cambiá el idioma desde los ajustes en cualquier momento.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h3>Sin cuenta, sin nube</h3>
+        <p>Todos tus datos se guardan localmente en tu dispositivo. Sin registros, sin suscripciones.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stats-inner">
+      <div class="stat">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Idiomas</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">0</div>
+        <div class="stat-label">Suscripciones</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Local, sin nube</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="logo">Smoke<span>Kontrol</span></div>
+    <div class="links">
+      <a href="https://charlysole.github.io/smokekontrol-support/">Soporte</a>
+      <a href="mailto:charlysole.ar@gmail.com">Contacto</a>
+    </div>
+    <div class="copy">&copy; 2026 Smoke Kontrol. Todos los derechos reservados.</div>
+  </footer>
+
+</body>
+</html>
